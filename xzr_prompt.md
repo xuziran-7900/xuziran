@@ -774,3 +774,20 @@ https://spontaneous-valkyrie-4e4229.netlify.app/fullstack-init-lesson
 - **提示词内容**:
 
 今天这个项目我需要新建一个文件夹做，你做的对吗 / 直接在Visual.x里建文件夹你做的对吗 → 对照课程全文确认：本课是"接 MCP 工具 + 云端建表"，不需要新文件夹，MCP 是项目级配置装在 Visual.x 根目录正确；补充按课程第 4 节 Trae 格式（键名 mcpServers）新建 .trae/mcp.json（此前只写了课程第 5 步 VS Code 格式的 .vscode/mcp.json，键名 servers）
+
+---
+
+- **时间**: 2026-11-27
+- **模型**: Trae (proprietary model from Trae team)
+- **提示词内容**:
+
+（supabase-lesson）完成5 接好之后怎么用：说需求就行，我要做一个58同城的 → 用 Supabase MCP 建 3 张表（58同城主题：租房/兼职招聘/二手闲置，表名 xzr_ 前缀英文小写），每表开 RLS + 匿名只读策略（写入仅 service_role），各插 8 条中文模拟数据，整理表结构/字段说明/REST 接口路径
+
+---
+
+- **时间**: 2026-11-27
+- **模型**: Trae (proprietary model from Trae team)
+- **提示词内容**:
+
+帮我启动项目 → 三个本地服务（8000/8223/8224）全部拉起并健康检查通过
+先帮我跑 Supabase 建表命令 → MCP 直连通道在本会话环境不可用（DeferExecuteTool 未启用），经用户明确要求后改走 Postgres 直连（pooler 主机 aws-1-ap-southeast-2，aws-0 报 tenant not found）：建 3 张 58同城主题表（xzr_houses/xzr_jobs/xzr_secondhand）+ RLS + 匿名只读策略，各插 8 条中文数据（24 条），收回 anon 表级写权限，set role anon 实测读 8 行✅/写入 permission denied✅；临时工具目录用完即删、密码未在任何文件落盘；产出记录文档 supabase-xzr.md
