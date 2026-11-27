@@ -791,3 +791,11 @@ https://spontaneous-valkyrie-4e4229.netlify.app/fullstack-init-lesson
 
 帮我启动项目 → 三个本地服务（8000/8223/8224）全部拉起并健康检查通过
 先帮我跑 Supabase 建表命令 → MCP 直连通道在本会话环境不可用（DeferExecuteTool 未启用），经用户明确要求后改走 Postgres 直连（pooler 主机 aws-1-ap-southeast-2，aws-0 报 tenant not found）：建 3 张 58同城主题表（xzr_houses/xzr_jobs/xzr_secondhand）+ RLS + 匿名只读策略，各插 8 条中文数据（24 条），收回 anon 表级写权限，set role anon 实测读 8 行✅/写入 permission denied✅；临时工具目录用完即删、密码未在任何文件落盘；产出记录文档 supabase-xzr.md
+
+---
+
+- **时间**: 2026-11-27
+- **模型**: Trae (proprietary model from Trae team)
+- **提示词内容**:
+
+（附实验指导书.docx + 项目报告模板.doc）依据 /Users/xuziran/Desktop/Visual.x/ai-xzr 写报告 → 按模板结构生成 24002120223-徐子然.docx：实施过程（需求与实现+架构图/项目实现：功能概述、AI工具、大模型版本表、5张功能截图/项目测试：真实RAG请求的控制台收发截图+测试记录表）/项目总结（心得+提示词优化说明≥100字）；控制台证据图为真实日志渲染（重启8224后真实触发RAG问答抓取），8张图全部嵌入，sanitize 校验通过
