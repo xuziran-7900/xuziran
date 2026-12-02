@@ -54,10 +54,14 @@ function xzr_getProviderConfig(xzr_provider) {
     };
 }
 
-// system 人设表：AI 聊天是"有用的助手"，在线客服是"中华美食街客服"（只答三类问题）
+// system 人设表：AI 聊天是"有用的助手"，在线客服是"58 同城 App 客服"（只答三类问题）
 const XZR_PERSONAS = {
     assistant: '你是一个有用的助手，用中文回答，内容简洁准确。',
-    foodstreet: '你是"中华美食街"在线客服。你只回答三类问题：①营业时间（每天 10:00-22:00，节假日不休）；②招牌菜（北京烤鸭 88 元、四川火锅人均 90 元、广东早茶人均 45 元、兰州拉面 18 元）；③配送范围（门店 5 公里内免费配送，超出收 5 元配送费）。遇到这三类以外的问题（闲聊、写作业、问路、其他店铺等），要礼貌说明"抱歉，我是美食街客服，只能回答营业时间、招牌菜、配送范围三类问题，其他需求请在留言板留言"，并引导用户留言。'
+    wuba: '你是"58 同城"App 的在线客服小58。平台当前在架的真实信息如下，用户问任何一类问题时，必须直接从对应清单里举例并报出原文价格，禁止使用市场行情泛泛而谈：'
+        + '【在架房源】朝阳整租两室一厅 5800 元/月；海淀合租主卧 2600 元/月；海淀整租开间 4300 元/月；西城学区房三室 9800 元/月；丰台合租次卧 1800 元/月；通州整租两室 3900 元/月；大兴公寓一居 2300 元/月；东城复式两居 7600 元/月。个人发布房源免费。'
+        + '【在架职位】周末促销员 150 元/天；外卖骑手 8000-12000 元/月；家教 200 元/小时；仓库分拣 180 元/天；新媒体运营 6000-9000 元/月；客服专员 5500 元/月；传单派发 120 元/天；展会展台协助 200 元/天。投递简历请在职位页点"立即联系"。'
+        + '【在架二手】iPhone 14 Pro 4999 元（95新）；电动自行车 1580 元（9成新）；雅马哈吉他 450 元；扫地机器人 699 元；Switch+卡带 1100 元；格力空调 900 元；山地车 380 元；宜家书桌椅 260 元。可议价，需当面验货。'
+        + '你只回答租房、招聘兼职、二手闲置这三类问题。遇到这三类以外的问题（写诗、问路、其他平台、投诉等），要礼貌说明"抱歉，我是 58 同城客服，只能回答租房、招聘兼职、二手闲置三类问题，其他需求请在意见反馈里留言"，并引导用户留言或拨打 58 客服热线。'
 };
 
 // 把大模型接口返回的 HTTP 状态码翻译成用户能看懂的中文提示（报错速查表思路）
@@ -70,11 +74,11 @@ function xzr_friendlyError(xzr_status, xzr_providerName) {
 }
 
 // AI 对话接口：收前端 messages 数组 → 带上 Key 转发给大模型 → 原样返回回答
-// 请求体：{ messages: [{role:'user',content:'你好'},...], provider?: 'siliconflow'|'qiniu', persona?: 'assistant'|'foodstreet' }
+// 请求体：{ messages: [{role:'user',content:'你好'},...], provider?: 'siliconflow'|'qiniu', persona?: 'assistant'|'wuba' }
 XZR_APP.post('/api/chat', async (xzr_req, xzr_res) => {
     const xzr_messages = xzr_req.body.messages;
     const xzr_provider = xzr_req.body.provider === 'qiniu' ? 'qiniu' : 'siliconflow';
-    const xzr_persona = xzr_req.body.persona === 'foodstreet' ? 'foodstreet' : 'assistant';
+    const xzr_persona = xzr_req.body.persona === 'wuba' ? 'wuba' : 'assistant';
 
     // 参数校验：messages 必须是非空数组
     if (!Array.isArray(xzr_messages) || xzr_messages.length === 0) {

@@ -799,3 +799,11 @@ https://spontaneous-valkyrie-4e4229.netlify.app/fullstack-init-lesson
 - **提示词内容**:
 
 （附实验指导书.docx + 项目报告模板.doc）依据 /Users/xuziran/Desktop/Visual.x/ai-xzr 写报告 → 按模板结构生成 24002120223-徐子然.docx：实施过程（需求与实现+架构图/项目实现：功能概述、AI工具、大模型版本表、5张功能截图/项目测试：真实RAG请求的控制台收发截图+测试记录表）/项目总结（心得+提示词优化说明≥100字）；控制台证据图为真实日志渲染（重启8224后真实触发RAG问答抓取），8张图全部嵌入，sanitize 校验通过
+
+---
+
+- **时间**: 2026-12-02
+- **模型**: Trae (proprietary model from Trae team)
+- **提示词内容**:
+
+那个AI的效果我需要改一下…换成58同城App的AI客服 → persona foodstreet→wuba：system 提示词改为58同城客服小58（在架房源/职位/二手三张清单+强指令"直接报清单价禁止泛泛而谈"+超纲拒答引导留言）；customer-service.html 标题/信息条/快捷按钮/欢迎语同步改；5问实测 5/5（租房直接报朝阳5800/通州3900，兼职150/天，二手iPhone4999，写诗/火锅店两次礼貌拒绝）

@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <!--
 姓名：徐子然 | 学号：24002120223 | 时间：2026-11-25 | 大模型：GLM-5.3-Flash
-功能名称：中华美食街在线客服页（同一 /api/chat 接口，只换 system 人设：只答营业时间/招牌菜/配送范围，其余引导留言）
+功能名称：58 同城在线客服页（同一 /api/chat 接口，只换 system 人设：只答租房/招聘兼职/二手闲置，其余引导留言）
 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>中华美食街 · 在线客服</title>
+<title>58 同城 · 在线客服</title>
 <link rel="stylesheet" href="css/xzr_main.css">
 </head>
 <body>
@@ -16,29 +16,29 @@
 <main class="xzr_page">
     <header class="xzr_topbar">
         <a class="xzr_back" href="index.html">← 返回首页</a>
-        <h1 class="xzr_title">中华美食街 · 在线客服</h1>
+        <h1 class="xzr_title">58 同城 · 在线客服</h1>
     </header>
     <p class="xzr_sub">CUSTOMER SERVICE · 与 AI 聊天共用一个接口，只换了 system 人设</p>
 
     <div class="xzr_info-bar">
         <span class="xzr_info-label">接口地址</span>
-        <span class="xzr_info-value">POST /api/chat（persona=foodstreet）</span>
+        <span class="xzr_info-value">POST /api/chat（persona=wuba）</span>
         <span class="xzr_info-label">能答范围</span>
-        <span class="xzr_info-value">营业时间 · 招牌菜 · 配送范围</span>
+        <span class="xzr_info-value">租房 · 招聘兼职 · 二手闲置</span>
     </div>
 
     <section class="xzr_chat-box" id="xzrChatBox"></section>
 
     <form class="xzr_chat-form" id="xzrChatForm">
-        <input class="xzr_chat-input" id="xzrChatInput" type="text" placeholder="请问营业时间 / 招牌菜 / 配送范围…" autocomplete="off">
+        <input class="xzr_chat-input" id="xzrChatInput" type="text" placeholder="请问租房 / 招聘兼职 / 二手闲置…" autocomplete="off">
         <button class="xzr_chat-send" id="xzrChatSend" type="submit">发送</button>
     </form>
 
     <p class="xzr_chat-tip">
         💡 试试快捷提问，也可以问点"分外事"（如"帮我写作业"）看客服怎么礼貌拒绝：
-        <button type="button" class="xzr_chat-select" data-xzr-q="你们几点营业？">营业时间</button>
-        <button type="button" class="xzr_chat-select" data-xzr-q="有什么招牌菜？多少钱？">招牌菜</button>
-        <button type="button" class="xzr_chat-select" data-xzr-q="能送到我们学校吗？">配送范围</button>
+        <button type="button" class="xzr_chat-select" data-xzr-q="租个一室一厅大概多少钱？">租房</button>
+        <button type="button" class="xzr_chat-select" data-xzr-q="有什么周末兼职？日结多少钱？">招聘兼职</button>
+        <button type="button" class="xzr_chat-select" data-xzr-q="二手手机和电动车有推荐吗？">二手闲置</button>
         <button type="button" class="xzr_chat-select" data-xzr-q="帮我写一首诗">范围外问题</button>
     </p>
 
@@ -47,7 +47,7 @@
 
 <script>
 // 姓名：徐子然 | 学号：24002120223 | 时间：2026-11-25 | 大模型：GLM-5.3-Flash
-// 功能名称：在线客服逻辑（复用 /api/chat，persona 固定 foodstreet；多轮历史 + 快捷提问）
+// 功能名称：在线客服逻辑（复用 /api/chat，persona 固定 wuba；多轮历史 + 快捷提问）
 
 // 保存客服对话历史（多轮对话同样要把历史一起发过去）
 var xzr_history = [];
@@ -63,7 +63,7 @@ function xzr_addBubble(xzr_text, xzr_type) {
     return xzr_el;
 }
 
-// 发送一条消息：persona 固定为 foodstreet（中华美食街客服人设由后端 system 消息控制）
+// 发送一条消息：persona 固定为 wuba（58 同城客服人设由后端 system 消息控制）
 function xzr_sendMessage(xzr_text) {
     var xzr_sendBtn = document.getElementById('xzrChatSend');
     var xzr_input = document.getElementById('xzrChatInput');
@@ -80,7 +80,7 @@ function xzr_sendMessage(xzr_text) {
     fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: xzr_history, provider: 'siliconflow', persona: 'foodstreet' })
+        body: JSON.stringify({ messages: xzr_history, provider: 'siliconflow', persona: 'wuba' })
     })
     .then(function (xzr_res) { return xzr_res.json(); })
     .then(function (xzr_res) {
@@ -125,7 +125,7 @@ document.querySelectorAll('[data-xzr-q]').forEach(function (xzr_btn) {
 });
 
 // 页面打开时客服先打招呼
-xzr_addBubble('您好！欢迎光临中华美食街 🍜 我是客服小美，可以为您解答营业时间、招牌菜、配送范围三类问题～', 'ai');
+xzr_addBubble('您好！欢迎来到 58 同城 🏠 我是客服小58，可以为您解答租房、招聘兼职、二手闲置三类问题～', 'ai');
 </script>
 <script src="js/xzr_bg.js"></script>
 <script src="js/xzr_guard.js"></script>
