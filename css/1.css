@@ -12,6 +12,12 @@ a{
 ul{
     list-style:none;
 }
+body{
+    /*给整页加浅色底，让白色案例卡片能衬托出来*/
+    background:linear-gradient(180deg,#eef3fb,#e2e9f5);
+    font-family:"PingFang SC","Microsoft YaHei",sans-serif;
+    color:#2c3e50;
+}
 
 .page-header{
     /*linear-gradient的属性：方向、颜色1、颜色2、颜色3...*/
@@ -39,6 +45,9 @@ ul{
 .case-title{
     font-size:20px;
     padding:0 12px;
+    /*标题文字加主题色，左侧加竖条装饰*/
+    color:#34495e;
+    border-left:5px solid #ff6347;
     border-bottom:2px solid #eee;
     margin-bottom:20px;
 }
@@ -87,7 +96,7 @@ ul{
     border-radius:5px;
 }   
 .three-columns .column{
-    background:#aaa;
+    background:#95a5a6;
     padding:20px;
     /*flex:1是剩余空间平均分配*/
     flex:1;
@@ -109,7 +118,22 @@ ul{
     /*flex的属性flex-grow:1是等比例放大,flex-shrink:1是等比例缩小,flex-basis:200px是基础宽度*/
     flex:1 1 250px;
     text-align:center;
-    transition:all  0,5s ease-in-out;
+    color:#fff;
+    /*这里原来是 0,5s（逗号写错）导致过渡动画不生效，已修正*/
+    transition:all 0.5s ease-in-out;
+}
+/*给四张卡片各配一个颜色*/
+.card-grid .card:nth-child(1){
+    background:#ff6b6b;
+}
+.card-grid .card:nth-child(2){
+    background:#f39c12;
+}
+.card-grid .card:nth-child(3){
+    background:#16a085;
+}
+.card-grid .card:nth-child(4){
+    background:#5b8def;
 }
 .card-grid .card:hover{
     /*sales:(1.1)是放大1.1倍*/
@@ -136,6 +160,6 @@ ul{
 .sidebar div{
     flex:1;
     border-radius: 5px;
-    background-color:#aaa;
+    background-color:#5b8def;
     color: white;
 }
